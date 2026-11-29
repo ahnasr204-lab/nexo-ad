@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجديد رصيد Nexo المجاني</title>
+<style>
+body{margin:0;background:#0b141a;color:#e9edef;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.card{max-width:420px;width:100%;background:#111b21;border:1px solid #222d34;border-radius:18px;padding:24px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+h2{margin:0 0 8px;color:#00a884}p{color:#8696a0;line-height:1.6;font-size:15px}
+.adbox{margin:18px 0;min-height:90px;background:#0b141a;border:1px dashed #2a3942;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn{display:none;background:#00a884;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;font-size:16px;margin-top:14px}
+.timer{font-size:20px;font-weight:700;color:#e9edef;margin-top:10px}
+.dev{margin-top:18px;font-size:13px;color:#8696a0}a.devlink{color:#53bdeb;text-decoration:none}
+</style></head><body><div class="card">
+<h2>⚡ تجديد رصيد Nexo AI</h2>
+<p>انتظر ثواني قليلة لتجهيز باقتك الإضافية المجانية (+15 رسالة)</p>
+<div class="adbox"><div>✨ برعاية مطور البوت <b>محمد نصر</b><br><a class="devlink" href="https://wa.me/201098235622">للاشتراك المفتوح بدون إعلانات تواصل مع المطور</a></div></div>
+<div id="t" class="timer">جاري التجهيز... 10 ثواني</div>
+<a id="b" class="btn" href="#">✅ اضغط هنا لتفعيل +15 رسالة على واتساب</a>
+<div class="dev">كود التفعيل: <code id="c">-</code></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const code=(q.get('code')||'').replace(/[^A-Za-z0-9_-]/g,'');
+const bot=(q.get('bot')||'201031800573').replace(/\D/g,'');
+document.getElementById('c').textContent=code||'NEXO';
+const b=document.getElementById('b');
+b.href='https://wa.me/'+bot+'?text='+encodeURIComponent('/renew '+code);
+let s=10,t=document.getElementById('t');
+let iv=setInterval(()=>{s--;if(s<=0){clearInterval(iv);t.style.display='none';b.style.display='inline-block';}else{t.textContent='جاري التجهيز... '+s+' ثواني';}},1000);
+</script></body></html>
